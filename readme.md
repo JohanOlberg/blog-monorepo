@@ -54,3 +54,5 @@ For API development, configure a local PostgreSQL connection and relevant enviro
 ## Roadmap
 
 Improve deployment reproducibility, test coverage and editorial UX. Multi-tenant publishing and broader mobile capabilities are future directions, not current production features.
+
+See the [delivery roadmap and milestone completion criteria](docs/ROADMAP.md).
