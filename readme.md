@@ -1,27 +1,56 @@
-ArchType
-Ideas for a brighter internet.
+# ArchType — Publishing platform
 
-ArchType started with a simple idea: I wanted a place to write about technology, share what I'm learning, and experiment with how a blog could look and feel.
+A purpose-built publishing system combining a public editorial website, content management, a REST API and a mobile client under development.
 
-Instead of starting from a ready-made template, I decided to build the experience myself — from the public website to the content management system and API. It's both a personal publishing project and a space to explore ideas about design, development, and digital products.
-More than a traditional blog
-The part I enjoy most is the dynamic, bento-inspired layout. The homepage composes posts into different grid patterns and mixes them with navigation and brand elements. The goal is to make browsing feel less repetitive while keeping the content easy to explore.
-- Changing layouts: the page chooses from different compositions based on the available posts, avoiding recently used patterns when possible.
-- A playful visual identity: the ArchType logo appears in different sizes and visual themes throughout the grid.
-- Navigation within the layout: navigation and category discovery become part of the page composition, rather than just a static header.
-- Responsive reading: the public site includes post pages, search and category filtering, and layouts for sparse or empty results.
-What's inside
-This repository is a TypeScript monorepo containing three applications:
-App	Purpose	Main technologies
-apps/blog	Public-facing blog and dynamic homepage	React, Vite, TanStack Query
-apps/cms	Content management for posts and related data	React, TipTap, TanStack Query
-apps/api	Content, users, authors, categories, and publishing workflows	Node.js, Fastify, Prisma, PostgreSQL
+**[Live blog](https://archtype-blog.vercel.app/)** · [Source code](https://github.com/JohanOlberg/blog-monorepo)
 
+## Product capabilities
 
-The workspace is coordinated with Turborepo. The API is organized around domain features and separates business rules, use cases, persistence, and HTTP presentation.
-Where it's going
-ArchType Mobile — in development. I'm building a React Native / Expo experience connected to the same API, exploring how the content and identity of ArchType translate to a phone.
+- Responsive editorial experience with dynamic Bento-style layouts, category discovery, search and empty-result states.
+- CMS for authors, categories, users and articles, with rich-text editing.
+- API for draft, publish and archive workflows, authentication, role-based permissions and relational persistence.
+- React Native / Expo client in development, consuming the same API.
 
-Multi-tenant publishing — a longer-term idea. Today, ArchType is my own blog. Eventually, I'd like to explore turning it into a platform where different writers or teams could run their own spaces, with separate content, identities, and settings. This is a direction I'm considering, not a feature of the current application.
-Project status
-ArchType is an ongoing personal project. Some parts are still being refined, particularly content, quality assurance, and deployment. I use it to learn by building — and to try ideas that don't always fit into a conventional blog template.
+## Technology and implementation
+
+| Application | Stack | Status |
+|---|---|---|
+| Public blog | React, TypeScript, Vite, TanStack Query | Published |
+| CMS | React, TypeScript, Vite, TipTap, TanStack Query | Implemented; ongoing QA |
+| REST API | Node.js, Fastify, Prisma, PostgreSQL, JWT, Argon2 | Implemented; deployment and QA evolving |
+| Mobile | React Native, Expo, TypeScript | In development |
+| Workspace | npm workspaces, Turborepo | Implemented |
+
+## Engineering decisions
+
+- **Monorepo:** maintain related applications together while preserving independent application boundaries, reducing coordination overhead.
+- **Feature-oriented API with domain, application, infrastructure and HTTP layers:** isolate publishing rules from frameworks and database details so changes are easier to reason about and test.
+- **Relational persistence:** authors, categories, users and posts have explicit relationships; Prisma migrations make schema evolution traceable.
+- **JWT and role/permission guards:** distinguish authentication from authorization rather than relying on frontend controls.
+- **TanStack Query and dedicated CMS:** separate server-state management from UI concerns and let editorial workflows evolve independently of the public experience.
+- **Dynamic layouts:** make the editorial interface feel varied while handling differing content availability and responsive constraints.
+- **Shared API for mobile:** avoid duplicating publishing rules across clients.
+
+## Quality and development
+
+Automated tests are present in the blog (accessibility, request errors and search parameters) and CMS (authors page and slug conversion). Vitest is configured for CMS and API; this is not a claim of complete coverage. The repository does not currently document an automated GitHub Actions pipeline.
+
+```sh
+npm ci
+npm run dev
+npm run build
+npm run test
+```
+
+For API development, configure a local PostgreSQL connection and relevant environment variables before generating the Prisma client and running migrations. Do not use production credentials locally.
+
+## Repository
+
+- [Public website](apps/blog)
+- [Content management](apps/cms)
+- [REST API](apps/api)
+- [Mobile client](apps/mobile)
+
+## Roadmap
+
+Improve deployment reproducibility, test coverage and editorial UX. Multi-tenant publishing and broader mobile capabilities are future directions, not current production features.
